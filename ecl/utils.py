@@ -44,7 +44,7 @@ def get_easyDict_from_filepath(path: str):
             return config_easydict
     if path.endswith('.yaml'):
         file_data = open(path, 'r', encoding="utf-8").read()
-        config_map = yaml.load(file_data, Loader=yaml.FullLoader)
+        config_map = yaml.load(file_data, Loader=yaml.SafeLoader)
         config_easydict = EasyDict(config_map)
         return config_easydict
     return None
