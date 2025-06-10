@@ -1,10 +1,10 @@
 import pygame
-import random
 import numpy as np
 from typing import List, Tuple, Optional
 import os
 import math
 import time
+import secrets
 
 # Initialize Pygame
 pygame.init()
@@ -78,11 +78,11 @@ class Particle:
         self.x = x
         self.y = y
         self.color = color
-        self.velocity = [random.uniform(-3, 3), random.uniform(-8, -4)]
+        self.velocity = [secrets.SystemRandom().uniform(-3, 3), secrets.SystemRandom().uniform(-8, -4)]
         self.life = 255
-        self.size = random.randint(2, 6)
-        self.rotation = random.uniform(0, 360)
-        self.rotation_speed = random.uniform(-5, 5)
+        self.size = secrets.SystemRandom().randint(2, 6)
+        self.rotation = secrets.SystemRandom().uniform(0, 360)
+        self.rotation_speed = secrets.SystemRandom().uniform(-5, 5)
 
     def update(self):
         self.x += self.velocity[0]
@@ -199,7 +199,7 @@ class Tetris:
             f.write(str(self.high_score))
 
     def _get_random_piece(self) -> str:
-        return random.choice(list(SHAPES.keys()))
+        return secrets.choice(list(SHAPES.keys()))
 
     def new_piece(self):
         self.current_piece = self.next_piece

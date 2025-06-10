@@ -1,7 +1,7 @@
 import pygame
-import random
 import sys
 import math
+import secrets
 
 # Initialize Pygame
 pygame.init()
@@ -30,17 +30,17 @@ clock = pygame.time.Clock()
 background = pygame.Surface((WINDOW_SIZE, WINDOW_SIZE))
 for y in range(0, WINDOW_SIZE, 4):
     for x in range(0, WINDOW_SIZE, 4):
-        shade = random.randint(0, 20)
+        shade = secrets.SystemRandom().randint(0, 20)
         pygame.draw.rect(background, (shade, shade, shade), (x, y, 4, 4))
 
 class Particle:
     def __init__(self, x, y):
         self.x = x
         self.y = y
-        self.vx = random.uniform(-2, 2)
-        self.vy = random.uniform(-2, 2)
+        self.vx = secrets.SystemRandom().uniform(-2, 2)
+        self.vy = secrets.SystemRandom().uniform(-2, 2)
         self.lifetime = 30
-        self.color = (random.randint(200, 255), random.randint(200, 255), random.randint(0, 50))
+        self.color = (secrets.SystemRandom().randint(200, 255), secrets.SystemRandom().randint(200, 255), secrets.SystemRandom().randint(0, 50))
         
     def update(self):
         self.x += self.vx
@@ -122,7 +122,7 @@ class Food:
         self.particles = []
         
     def get_random_position(self):
-        return (random.randint(0, GRID_COUNT-1), random.randint(0, GRID_COUNT-1))
+        return (secrets.SystemRandom().randint(0, GRID_COUNT-1), secrets.SystemRandom().randint(0, GRID_COUNT-1))
     
     def update(self):
         self.angle += 0.1

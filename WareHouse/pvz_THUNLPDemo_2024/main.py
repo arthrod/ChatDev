@@ -1,10 +1,10 @@
 import pygame
 import sys
-import random
 import math
 from constants import *
 from entities import Plant, Zombie, Projectile
 from sprites import PLANT_DRAWINGS, ZOMBIE_DRAWINGS
+import secrets
 
 class Sun:
     def __init__(self, x, y, from_sky=True):
@@ -121,9 +121,9 @@ class Game:
 
     def spawn_sun(self):
         if self.sun_spawn_timer <= 0:
-            x = random.randint(100, WINDOW_WIDTH - 100)
+            x = secrets.SystemRandom().randint(100, WINDOW_WIDTH - 100)
             self.suns.append(Sun(x, -40))
-            self.sun_spawn_timer = random.randint(300, 500)
+            self.sun_spawn_timer = secrets.SystemRandom().randint(300, 500)
         self.sun_spawn_timer -= 1
 
     def spawn_zombie(self):
@@ -133,7 +133,7 @@ class Game:
                 # Spawn multiple zombies at once if below minimum
                 zombies_to_spawn = max(2, 5 + self.wave_number - len(self.zombies))
                 for _ in range(zombies_to_spawn):
-                    row = random.randint(0, GRID_ROWS - 1)
+                    row = secrets.SystemRandom().randint(0, GRID_ROWS - 1)
                     
                     # Zombie type selection based on wave number
                     zombie_types = [
@@ -144,11 +144,11 @@ class Game:
                         ZombieType.DANCING
                     ]
                         
-                    zombie_type = random.choice(zombie_types)
+                    zombie_type = secrets.choice(zombie_types)
                     self.zombies.append(Zombie(row, zombie_type))
             else:
                 # Regular spawn for maintaining zombie presence
-                row = random.randint(0, GRID_ROWS - 1)
+                row = secrets.SystemRandom().randint(0, GRID_ROWS - 1)
                 zombie_types = [
                     ZombieType.NORMAL,
                     ZombieType.CONE,
@@ -157,12 +157,12 @@ class Game:
                     ZombieType.DANCING
                 ]
                     
-                zombie_type = random.choice(zombie_types)
+                zombie_type = secrets.choice(zombie_types)
                 self.zombies.append(Zombie(row, zombie_type))
             
             # Adjust spawn timer based on wave - make it faster
             base_timer = max(100, 300 - (self.wave_number * 40))  # Reduced from 500 to 300
-            variation = random.randint(-30, 30)  # Add some randomness
+            variation = secrets.SystemRandom().randint(-30, 30)  # Add some randomness
             self.spawn_timer = base_timer + variation
         self.spawn_timer -= 1
 
@@ -282,9 +282,9 @@ class Game:
                         # Rose shooter effect (pink petals)
                         color = (255, 192, 203)  # Pink for rose
                         for _ in range(12):
-                            angle = random.uniform(0, 2 * math.pi)
-                            speed = random.uniform(3, 6)
-                            size = random.uniform(4, 7)
+                            angle = secrets.SystemRandom().uniform(0, 2 * math.pi)
+                            speed = secrets.SystemRandom().uniform(3, 6)
+                            size = secrets.SystemRandom().uniform(4, 7)
                             self.particles.append({
                                 'x': projectile.rect.x,
                                 'y': projectile.rect.y,
@@ -293,7 +293,7 @@ class Game:
                                 'lifetime': 45,
                                 'color': (255, 192, 203),
                                 'size': size,
-                                'rotation': random.uniform(0, 360),
+                                'rotation': secrets.SystemRandom().uniform(0, 360),
                                 'is_petal': True,
                                 'shape': 'petal'
                             })
@@ -313,9 +313,9 @@ class Game:
                         # Snow pea effect (ice crystals)
                         color = (0, 191, 255)  # Ice blue
                         for _ in range(12):
-                            angle = random.uniform(0, 2 * math.pi)
-                            speed = random.uniform(3, 6)
-                            size = random.uniform(4, 7)
+                            angle = secrets.SystemRandom().uniform(0, 2 * math.pi)
+                            speed = secrets.SystemRandom().uniform(3, 6)
+                            size = secrets.SystemRandom().uniform(4, 7)
                             self.particles.append({
                                 'x': projectile.rect.x,
                                 'y': projectile.rect.y,
@@ -324,7 +324,7 @@ class Game:
                                 'lifetime': 40,
                                 'color': (0, 191, 255),
                                 'size': size,
-                                'rotation': random.uniform(0, 360),
+                                'rotation': secrets.SystemRandom().uniform(0, 360),
                                 'is_petal': True,
                                 'shape': 'snowflake'
                             })
@@ -344,9 +344,9 @@ class Game:
                         # Regular peashooter effect (leaves and splashes)
                         color = (0, 255, 0)  # Green
                         for _ in range(12):
-                            angle = random.uniform(0, 2 * math.pi)
-                            speed = random.uniform(3, 6)
-                            size = random.uniform(4, 7)
+                            angle = secrets.SystemRandom().uniform(0, 2 * math.pi)
+                            speed = secrets.SystemRandom().uniform(3, 6)
+                            size = secrets.SystemRandom().uniform(4, 7)
                             self.particles.append({
                                 'x': projectile.rect.x,
                                 'y': projectile.rect.y,
@@ -355,7 +355,7 @@ class Game:
                                 'lifetime': 35,
                                 'color': (0, 200, 0),
                                 'size': size,
-                                'rotation': random.uniform(0, 360),
+                                'rotation': secrets.SystemRandom().uniform(0, 360),
                                 'is_petal': True,
                                 'shape': 'leaf'
                             })
@@ -378,8 +378,8 @@ class Game:
                     if zombie.health <= 0:
                         # Add death particles
                         for _ in range(12):
-                            angle = random.uniform(0, 2 * math.pi)
-                            speed = random.uniform(3, 6)
+                            angle = secrets.SystemRandom().uniform(0, 2 * math.pi)
+                            speed = secrets.SystemRandom().uniform(3, 6)
                             self.particles.append({
                                 'x': zombie.rect.x + CELL_SIZE//2,
                                 'y': zombie.rect.y + CELL_SIZE//2,
@@ -387,7 +387,7 @@ class Game:
                                 'dy': math.sin(angle) * speed,
                                 'lifetime': 30,
                                 'color': (139, 69, 19),  # Brown for zombie parts
-                                'size': random.uniform(3, 6)
+                                'size': secrets.SystemRandom().uniform(3, 6)
                             })
                         self.zombies.remove(zombie)
                         self.score += 100
@@ -412,8 +412,8 @@ class Game:
                     if plant.health <= 0:
                         # Add plant death particles
                         for _ in range(8):
-                            angle = random.uniform(0, 2 * math.pi)
-                            speed = random.uniform(2, 4)
+                            angle = secrets.SystemRandom().uniform(0, 2 * math.pi)
+                            speed = secrets.SystemRandom().uniform(2, 4)
                             self.particles.append({
                                 'x': plant.rect.x + CELL_SIZE//2,
                                 'y': plant.rect.y + CELL_SIZE//2,
@@ -421,7 +421,7 @@ class Game:
                                 'dy': math.sin(angle) * speed,
                                 'lifetime': 25,
                                 'color': (0, 100, 0),  # Dark green for plant parts
-                                'size': random.uniform(2, 5)
+                                'size': secrets.SystemRandom().uniform(2, 5)
                             })
                         self.plants.remove(plant)
                         zombie.eating = False

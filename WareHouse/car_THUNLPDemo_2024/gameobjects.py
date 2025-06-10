@@ -2,7 +2,8 @@
 Game objects implementation including opponent cars with improved visuals and road constraints
 '''
 import pygame
-import random
+import secrets
+
 class OpponentCar:
     def __init__(self, screen_width):
         self.width = 40
@@ -12,11 +13,11 @@ class OpponentCar:
         self.road_right = 2*screen_width//3
         self.reset_position()
         self.color = (0, 0, 255)  # Blue color
-        self.speed = random.randint(3, 7)
+        self.speed = secrets.SystemRandom().randint(3, 7)
     def reset_position(self):
         # Ensure opponents spawn within road boundaries
-        self.x = random.randint(self.road_left, self.road_right - self.width)
-        self.y = random.randint(-300, -100)
+        self.x = secrets.SystemRandom().randint(self.road_left, self.road_right - self.width)
+        self.y = secrets.SystemRandom().randint(-300, -100)
     def update(self):
         self.y += self.speed
         if self.y > 600:
