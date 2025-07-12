@@ -5,6 +5,7 @@ import subprocess
 import time
 import numpy as np
 from openai import OpenAI
+from security import safe_command
 
 client = OpenAI(
     api_key='',
@@ -65,7 +66,7 @@ def get_executability(directory):
         success_info = "The software run successfully without errors."
         try:
             command = "cd \"{}\"; ls -l; python3 main.py;".format(directory)
-            process = subprocess.Popen(command, shell=True, preexec_fn=os.setsid, stdout=subprocess.PIPE,
+            process = safe_command.run(subprocess.Popen, command, shell=True, preexec_fn=os.setsid, stdout=subprocess.PIPE,
                                        stderr=subprocess.PIPE)
             time.sleep(3)
 

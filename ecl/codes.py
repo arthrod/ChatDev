@@ -6,6 +6,7 @@ import shutil
 import time
 import signal
 from utils import get_easyDict_from_filepath
+from security import safe_command
 
 
 class Codes:
@@ -102,8 +103,7 @@ class Codes:
             # check if we are on windows or linux
             if os.name == 'nt':
                 command = "cd {} && dir && python {}".format(directory, self.main_script)
-                process = subprocess.Popen(
-                    command,
+                process = safe_command.run(subprocess.Popen, command,
                     shell=True,
                     stdout=subprocess.PIPE,
                     stderr=subprocess.PIPE,
@@ -111,7 +111,7 @@ class Codes:
                 )
             else:
                 command = "cd {}; ls -l; python3 {};".format(directory, self.main_script)
-                process = subprocess.Popen(command,
+                process = safe_command.run(subprocess.Popen, command,
                                            shell=True,
                                            preexec_fn=os.setsid,
                                            stdout=subprocess.PIPE,

@@ -16,6 +16,8 @@ from tenacity import (
     stop_after_attempt,
     wait_exponential
 )
+from security import safe_command
+
 OPENAI_API_KEY = os.environ['OPENAI_API_KEY']
 if 'BASE_URL' in os.environ:
     BASE_URL = os.environ['BASE_URL']
@@ -32,7 +34,7 @@ def getFilesFromType(sourceDir, filetype):
 
 def cmd(command: str):
     print(">> {}".format(command))
-    text = subprocess.run(command, shell=True, text=True, stdout=subprocess.PIPE).stdout
+    text = safe_command.run(subprocess.run, command, shell=True, text=True, stdout=subprocess.PIPE).stdout
     return text
 
 def get_easyDict_from_filepath(path: str):
